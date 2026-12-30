@@ -9,7 +9,7 @@ Base path: `/api`
 | `POST` | `/api/auth/login` | Open | Exchange configured `ADMIN_PASSCODE` for signed 12h HMAC-SHA256 bearer token |
 | `GET` | `/api/dashboard` | `admin`, `analyst`, `viewer` | Live KPI aggregates, multi-currency totals, breakdowns, recent docs, open issues, and `ap_summary` |
 | `GET` | `/api/documents` | `admin`, `analyst`, `viewer` | Paginated, sortable, filterable document list (`status`, `file_type`, `approval_status`, `doc_category`, `search`) |
-| `POST` | `/api/documents/upload` | `admin`, `analyst` | Batch multipart upload (`files`, max **25 files**, default **100 MB/file**, configurable `1–150 MB`; `.eml` files auto-unpack supported attachments) |
+| `POST` | `/api/documents/upload` | `admin`, `analyst` | Batch multipart upload (`files`, max **25 files**, default **500 MB/file**, configurable `1–500 MB`; `.eml` files auto-unpack supported attachments) |
 | `GET` | `/api/documents/:id` | `admin`, `analyst`, `viewer` | Document metadata, extraction JSON (with `po_number`, `due_date`, `field_evidence` w/ real `bbox` if available), validation issues, corrections, approval history, jobs |
 | `GET` | `/api/documents/:id/pages` | `admin`, `analyst`, `viewer` | Paginated raw extracted/OCR text per page or worksheet (includes `confidence`, `ocr_engine`) |
 | `GET` | `/api/documents/:id/preview` | `admin`, `analyst`, `viewer` | Render page raster PNG (`?page=N`) for PDF (Ghostscript) and raster images (Sharp) for the Field Evidence Inspector |
@@ -40,14 +40,15 @@ Base path: `/api`
 | `POST` | `/api/search/reindex` | `admin`, `analyst` | Batch generate Gemini embeddings for extracted documents |
 | `GET` | `/api/history` | `admin`, `analyst`, `viewer` | Audit logs, manual corrections, approval transitions, accounting export logs, and job history |
 | `GET` | `/api/settings` | `admin`, `analyst`, `viewer` | Fetch pipeline settings and runtime capabilities |
-| `PATCH` | `/api/settings` | `admin` | Update pipeline settings (`max_file_size_mb` allowed range: `1–150`) |
+| `PATCH` | `/api/settings` | `admin` | Update pipeline settings (`max_file_size_mb` allowed range: `1–500`) |
 | `GET` | `/api/evaluation` | `admin`, `analyst`, `viewer` | Return actual measured `data/evaluation-report.json` |
 
 ## Upload Size & Batch Limit Behavior
 
-- **Single source of truth**: `settings.max_file_size_mb` (default **`100 MB`**, editable via `PATCH /api/settings` from `1` to `150 MB`).
-- **Hard Multer safety ceiling**: **`150 MB`** per file and **`25` files** per request (`HARD_MAX_FILE_SIZE_MB` and `MAX_UPLOAD_FILES_PER_BATCH` in `server/routes.ts`).
-- Exceeding `settings.max_file_size_mb` (up to `150 MB`) records the rejected file with `status: "failed"`, `error_code: "FILE_TOO_LARGE"`, and `"File exceeds the maximum allowed size of <N> MB."` in the `201` batch response.
-- Exceeding the `150 MB` hard ceiling returns JSON **`413`** (`code: "FILE_TOO_LARGE"`). Exceeding `25` files returns JSON **`400`** (`code: "TOO_MANY_FILES"`).
+- **Single source of truth**: `settings.max_file_size_mb` (default **`500 MB`**, editable via `PATCH /api/settings` from `1` to `500 MB`).
+- **Hard Multer safety ceiling**: **`500 MB`** per file and **`25` files** per request (`HARD_MAX_FILE_SIZE_MB` and `MAX_UPLOAD_FILES_PER_BATCH` in `server/routes.ts`).
+- Exceeding `settings.max_file_size_mb` (up to `500 MB`) records the rejected file with `status: "failed"`, `error_code: "FILE_TOO_LARGE"`, and `"File exceeds the maximum allowed size of <N> MB."` in the `201` batch response.
+- Exceeding the `500 MB` hard ceiling returns JSON **`413`** (`code: "FILE_TOO_LARGE"`). Exceeding `25` files returns JSON **`400`** (`code: "TOO_MANY_FILES"`).
+- Uploads stream to disk via Multer `diskStorage` (not buffered whole in memory); SHA-256 inspection reads 64 KB chunks, and scanned OCR runs in 15-page background batches, so a 500 MB / 1000-page PDF stays memory-bounded.
 
 See [`AUTH.md`](AUTH.md) for full details on bearer tokens, partial env var behavior, and authentication enforcement.

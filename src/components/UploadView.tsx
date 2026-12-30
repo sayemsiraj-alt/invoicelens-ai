@@ -19,7 +19,7 @@ export function UploadView({ onUploaded, onError, onNavigate, onOpenDocument }: 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [maxFileSizeMb, setMaxFileSizeMb] = useState<number>(100);
+  const [maxFileSizeMb, setMaxFileSizeMb] = useState<number>(500);
   const [maxFiles, setMaxFiles] = useState<number>(25);
   const [ocrPageCap, setOcrPageCap] = useState<number>(1000);
   const [ocrRenderer, setOcrRenderer] = useState<string>('Ghostscript + Sharp + Gemini Vision');

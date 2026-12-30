@@ -34,7 +34,7 @@ import type {
 import type { ImapConfigStored } from './imapClient';
 
 export const DEFAULT_SETTINGS: SystemSettings = {
-  max_file_size_mb: 100,
+  max_file_size_mb: 500,
   pdf_chunk_pages: 5,
   worker_concurrency: 2,
   max_retries: 3,
@@ -331,7 +331,22 @@ export function getSettings(): SystemSettings {
     .prepare('SELECT value_json FROM app_settings WHERE key = ?')
     .get('system_settings') as { value_json: string } | undefined;
   if (!row) return { ...DEFAULT_SETTINGS };
-  return { ...DEFAULT_SETTINGS, ...safeParseJson<Partial<SystemSettings>>(row.value_json, {}) };
+  const settings = { ...DEFAULT_SETTINGS, ...safeParseJson<Partial<SystemSettings>>(row.value_json, {}) };
+  // One-time migration: raise the previous 100/150 MB upload ceiling to 500 MB
+  // so 1000-page scanned PDFs fit. Marker prevents overriding a later manual choice.
+  const migrated = db
+    .prepare('SELECT value_json FROM app_settings WHERE key = ?')
+    .get('upload_limit_500_migrated') as { value_json: string } | undefined;
+  if (!migrated) {
+    if (settings.max_file_size_mb <= 150) settings.max_file_size_mb = 500;
+    const upsert = db.prepare(
+      `INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`
+    );
+    upsert.run('system_settings', JSON.stringify(settings), nowIso());
+    upsert.run('upload_limit_500_migrated', 'true', nowIso());
+  }
+  return settings;
 }
 
 export function saveSettings(patch: Partial<SystemSettings>): SystemSettings {

@@ -536,7 +536,7 @@ describe('InvoiceLens AI Backend & PDF Integration Tests', () => {
       await fetch(`${baseUrl}/api/settings`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ max_file_size_mb: 100 }),
+        body: JSON.stringify({ max_file_size_mb: 500 }),
       });
     }
   });

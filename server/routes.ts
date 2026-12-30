@@ -91,7 +91,7 @@ const storage = multer.diskStorage({
   },
 });
 
-export const HARD_MAX_FILE_SIZE_MB = 150;
+export const HARD_MAX_FILE_SIZE_MB = 500;
 export const MAX_UPLOAD_FILES_PER_BATCH = 25;
 
 const upload = multer({

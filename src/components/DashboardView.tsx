@@ -471,7 +471,7 @@ export function DashboardView({
           <div>
             Upload:{' '}
             <code className="font-mono text-[11px] text-[#065F46] bg-[#ECFDF5] px-1.5 py-0.5 rounded">
-              {runtimeMeta?.maxFileSizeMb ?? 100} MB
+              {runtimeMeta?.maxFileSizeMb ?? 500} MB
             </code>{' '}
             max · Avg:{' '}
             <code className="font-mono text-[11px] text-[#065F46] bg-[#ECFDF5] px-1.5 py-0.5 rounded">

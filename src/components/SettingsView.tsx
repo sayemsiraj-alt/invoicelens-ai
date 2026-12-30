@@ -180,15 +180,15 @@ export function SettingsView({ onNotify }: SettingsViewProps) {
                     id="s-max-size"
                     type="number"
                     min={1}
-                    max={capabilities?.hard_max_file_size_mb ?? 150}
+                    max={capabilities?.hard_max_file_size_mb ?? 500}
                     value={settings.max_file_size_mb}
                     onChange={(e) =>
-                      setSettings({ ...settings, max_file_size_mb: Number(e.target.value) || 100 })
+                      setSettings({ ...settings, max_file_size_mb: Number(e.target.value) || 500 })
                     }
                     className="w-full px-3 py-2 text-sm font-mono tabular-nums border border-[#DFE6E2] rounded-lg bg-[#F8FAF9]"
                   />
                   <p className="mt-1 text-[11px] text-[#64748B]">
-                    Allowed range: 1–{capabilities?.hard_max_file_size_mb ?? 150} MB · Live-synced with Upload page &amp; API enforcement
+                    Allowed range: 1–{capabilities?.hard_max_file_size_mb ?? 500} MB · Live-synced with Upload page &amp; API enforcement
                   </p>
                 </div>
                 <div>
