@@ -1,0 +1,19 @@
+services:
+  invoicelens:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DATA_DIR=/data
+      - AUTH_REQUIRED=${AUTH_REQUIRED:-false}
+      - ADMIN_PASSCODE=${ADMIN_PASSCODE:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+    volumes:
+      - invoicelens_data:/data
+    restart: unless-stopped
+
+volumes:
+  invoicelens_data:

@@ -1,0 +1,6 @@
+{
+  "name": "InvoiceLens AI — Document Intelligence",
+  "description": "InvoiceLens AI: enterprise document processing, AI structured invoice extraction, deterministic financial validation, cross-document verification, and hybrid keyword/semantic search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

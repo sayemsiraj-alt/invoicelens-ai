@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #0f1c17;
+  --color-ink-muted: #2f4039;
+  --color-ink-subtle: #556860;
+  --color-line: #dfe6e2;
+  --color-line-strong: #c8d3cd;
+  --color-accent: #059669;
+  --color-accent-hover: #047857;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle horizontal scrollbar for wide data tables */
+.data-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.data-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.data-scroll::-webkit-scrollbar-thumb {
+  background: #c8d3cd;
+  border-radius: 4px;
+}
+.data-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8ba397;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

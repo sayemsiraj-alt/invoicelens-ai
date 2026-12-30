@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceLens AI — 6 New Features Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --emerald-950: #041d16;
+        --emerald-800: #065f46;
+        --emerald-700: #047857;
+        --emerald-600: #059669;
+        --emerald-500: #10b981;
+        --emerald-100: #d1fae5;
+        --emerald-50: #ecfdf5;
+        --bg-canvas: #f4f7f5;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8faf9;
+        --border: #dfe6e2;
+        --border-strong: #c8d3cd;
+        --ink-900: #0f1c17;
+        --ink-700: #2f4039;
+        --ink-500: #556860;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Plus Jakarta Sans', var(--font-sans);
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-canvas);
+        color: var(--ink-900);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: linear-gradient(180deg, #ffffff 0%, #f4faf7 100%);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #10b981, #047857);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink-900);
+        margin: 0;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: var(--ink-500);
+        margin: 0;
+      }
+
+      .topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .jump-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .jump-link {
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink-700);
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+      }
+
+      .jump-link:hover {
+        background: var(--emerald-50);
+        border-color: var(--emerald-500);
+        color: var(--emerald-700);
+      }
+
+      .open-app-btn {
+        text-decoration: none;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #ffffff;
+        background: var(--emerald-600);
+        border: 1px solid var(--emerald-700);
+        border-radius: 8px;
+        padding: 7px 14px;
+        transition: background-color 0.15s;
+      }
+
+      .open-app-btn:hover {
+        background: var(--emerald-700);
+      }
+
+      .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 28px 24px 56px;
+      }
+
+      .intro-banner {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        margin-bottom: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 1px 2px rgba(6, 42, 32, 0.04);
+      }
+
+      .intro-banner h2 {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink-900);
+      }
+
+      .intro-banner p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-500);
+      }
+
+      .meta-tag {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--emerald-800);
+        background: var(--emerald-50);
+        border: 1px solid #bfe8d5;
+        border-radius: 8px;
+        padding: 6px 12px;
+        white-space: nowrap;
+      }
+
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      @media (min-width: 1120px) {
+        .showcase-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .feature-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(6, 42, 32, 0.04);
+        display: flex;
+        flex-direction: column;
+        scroll-margin-top: 84px;
+      }
+
+      .feature-header {
+        padding: 16px 20px 14px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(180deg, #ffffff 0%, #f9fcfa 100%);
+      }
+
+      .feature-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .feature-num {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--emerald-700);
+        background: var(--emerald-50);
+        border: 1px solid #bfe8d5;
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+
+      .feature-location {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-500);
+      }
+
+      .feature-title {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink-900);
+      }
+
+      .feature-desc {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-700);
+      }
+
+      .screenshot-frame {
+        position: relative;
+        background: #eef3f0;
+        padding: 12px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .screenshot-btn {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #ffffff;
+        cursor: zoom-in;
+        box-shadow: 0 2px 10px rgba(6, 42, 32, 0.06);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .screenshot-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(5, 150, 105, 0.12);
+      }
+
+      .screenshot-btn img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .feature-footer {
+        padding: 10px 20px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11.5px;
+        color: var(--ink-500);
+      }
+
+      .feature-footer code {
+        font-family: var(--font-mono);
+        color: var(--ink-700);
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(4, 29, 22, 0.78);
+        backdrop-filter: blur(2px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-dialog {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        max-width: 94vw;
+        max-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      }
+
+      .lightbox-head {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--bg-subtle);
+      }
+
+      .lightbox-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--ink-900);
+      }
+
+      .lightbox-close {
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--ink-700);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .lightbox-close:hover {
+        background: var(--emerald-50);
+        border-color: var(--emerald-500);
+        color: var(--emerald-700);
+      }
+
+      .lightbox-body {
+        overflow: auto;
+        padding: 14px;
+        background: #eef3f0;
+      }
+
+      .lightbox-body img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+              <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="m16 16-1.9-1.9" />
+            </svg>
+          </span>
+          <div>
+            <h1 class="brand-title">InvoiceLens AI — 6 New Features Showcase</h1>
+            <p class="brand-sub">Live preview captures across Extraction, 3-Way Match, Approvals, Accounting Exports, Email Ingestion, and AP Aging</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <nav class="jump-nav" aria-label="Feature jump navigation">
+            <a class="jump-link" href="#feature-1">1. Evidence</a>
+            <a class="jump-link" href="#feature-2">2. 3-Way Match</a>
+            <a class="jump-link" href="#feature-3">3. Approvals</a>
+            <a class="jump-link" href="#feature-4">4. Exports</a>
+            <a class="jump-link" href="#feature-5">5. Email / IMAP</a>
+            <a class="jump-link" href="#feature-6">6. Spend &amp; Aging</a>
+          </nav>
+          <a class="open-app-btn" href="/">Open Live Workspace</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro-banner">
+        <div>
+          <h2>Verified Live Captures from InvoiceLens AI</h2>
+          <p>Click any screenshot below to inspect it at full resolution. All synthetic DEMO dataset figures are displayed in Bangladeshi Taka (BDT, ৳).</p>
+        </div>
+        <span class="meta-tag">6 / 6 Features · Live Preview Captures</span>
+      </section>
+
+      <section class="showcase-grid" aria-label="New feature screenshots">
+        <article class="feature-card" id="feature-1">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 01</span>
+              <span class="feature-location">Where it lives: Extraction Results &rarr; Evidence View</span>
+            </div>
+            <h3 class="feature-title">Interactive Field Evidence &amp; Bounding-Box Highlight</h3>
+            <p class="feature-desc">Shows <code>invoice_number = INV-2026-9001</code> selected on <code>DEMO_INV_Kestrel_2026_9001.pdf</code> with Page 1 confidence (99%), highlighted snippet, and live SVG bounding box on the preview.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/01-field-evidence-view.png"
+              data-title="Feature 01 — Extraction Results: Interactive Field Evidence & Bounding-Box Highlight"
+              aria-label="Enlarge screenshot for Feature 01"
+            >
+              <img src="./screenshots/01-field-evidence-view.png" alt="Extraction Results Evidence View showing highlighted snippet and bounding box on DEMO_INV_Kestrel_2026_9001.pdf" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>01-field-evidence-view.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+
+        <article class="feature-card" id="feature-2">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 02</span>
+              <span class="feature-location">Where it lives: Cross Verification &rarr; 3-Way Match (PO + GRN + Inv)</span>
+            </div>
+            <h3 class="feature-title">3-Way Match Reconciliation (PO + Delivery Note/GRN + Invoice)</h3>
+            <p class="feature-desc">Reconciles <code>DEMO_PO_Kestrel_2026_9001</code> (৳240,000.00), <code>DEMO_GRN_Kestrel_2026_9001</code> (৳222,000.00), and <code>DEMO_INV_Kestrel_2026_9001</code> (৳240,000.00), flagging the 8-vs-10 GRN short delivery.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/02-three-way-match.png"
+              data-title="Feature 02 — Cross Verification: 3-Way Match (PO + GRN + Invoice)"
+              aria-label="Enlarge screenshot for Feature 02"
+            >
+              <img src="./screenshots/02-three-way-match.png" alt="Cross Verification 3-Way Match comparing PO, Delivery Note GRN, and Invoice with discrepancy details" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>02-three-way-match.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+
+        <article class="feature-card" id="feature-3">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 03</span>
+              <span class="feature-location">Where it lives: Validation Center &amp; Extraction Results</span>
+            </div>
+            <h3 class="feature-title">Approval Workflow States, Filter &amp; Inline Controls</h3>
+            <p class="feature-desc">Displays approval status filter, inline audit comment input, per-document Draft/Approval badges, and inline Submit/Resolve workflow action buttons across open findings.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/03-approval-workflow.png"
+              data-title="Feature 03 — Validation Center: Approval Workflow Controls"
+              aria-label="Enlarge screenshot for Feature 03"
+            >
+              <img src="./screenshots/03-approval-workflow.png" alt="Validation Center showing approval filter, document approval states, and inline Submit actions" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>03-approval-workflow.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+
+        <article class="feature-card" id="feature-4">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 04</span>
+              <span class="feature-location">Where it lives: All Documents, Extraction Results &amp; Processing History</span>
+            </div>
+            <h3 class="feature-title">Accounting Exports &amp; Persisted Export History</h3>
+            <p class="feature-desc">Shows batch Export Tally XML, QuickBooks CSV, Journal XLSX, and Journal CSV controls, document category/approval columns, and the Export History log with Re-download.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/04-accounting-exports.png"
+              data-title="Feature 04 — All Documents: Accounting Exports & Export History"
+              aria-label="Enlarge screenshot for Feature 04"
+            >
+              <img src="./screenshots/04-accounting-exports.png" alt="All Documents view showing Tally XML, QuickBooks CSV, and Journal XLSX/CSV exports plus Export History table" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>04-accounting-exports.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+
+        <article class="feature-card" id="feature-5">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 05</span>
+              <span class="feature-location">Where it lives: System Settings &amp; Document Upload (.eml)</span>
+            </div>
+            <h3 class="feature-title">Email Ingestion, Inbound Webhook &amp; Honest IMAP Connection Test</h3>
+            <p class="feature-desc">Displays write-only IMAP configuration, inbound webhook endpoint, and an honest <code>Not connected</code> state with real empty-host diagnostics after running Test Connection.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/05-email-ingestion-imap.png"
+              data-title="Feature 05 — System Settings: Email Ingestion & Honest IMAP Status"
+              aria-label="Enlarge screenshot for Feature 05"
+            >
+              <img src="./screenshots/05-email-ingestion-imap.png" alt="System Settings Email Ingestion section showing honest Not connected IMAP status and webhook configuration" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>05-email-ingestion-imap.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+
+        <article class="feature-card" id="feature-6">
+          <header class="feature-header">
+            <div class="feature-top-row">
+              <span class="feature-num">Feature 06</span>
+              <span class="feature-location">Where it lives: Dashboard</span>
+            </div>
+            <h3 class="feature-title">Supplier Spend Breakdown &amp; Payables Aging Reminders</h3>
+            <p class="feature-desc">Shows vendor spend volume bars in BDT (৳, excluding POs &amp; delivery notes), 4 AP aging buckets, and overdue/upcoming due-date reminders with Snooze +7d and Mark Paid buttons.</p>
+          </header>
+          <div class="screenshot-frame">
+            <button
+              type="button"
+              class="screenshot-btn"
+              data-src="./screenshots/06-supplier-spend-aging.png"
+              data-title="Feature 06 — Dashboard: Supplier Spend Breakdown & Payables Aging"
+              aria-label="Enlarge screenshot for Feature 06"
+            >
+              <img src="./screenshots/06-supplier-spend-aging.png" alt="Dashboard showing Supplier Spend Breakdown bars and Payables Aging & Due-Date Reminders panel" />
+            </button>
+          </div>
+          <footer class="feature-footer">
+            <span>Capture: <code>06-supplier-spend-aging.png</code></span>
+            <span>Click image to zoom</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-dialog">
+        <div class="lightbox-head">
+          <span class="lightbox-title" id="lightbox-title">Screenshot Preview</span>
+          <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightbox-img');
+        var lightboxTitle = document.getElementById('lightbox-title');
+        var closeBtn = document.getElementById('lightbox-close');
+
+        document.querySelectorAll('.screenshot-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var src = btn.getAttribute('data-src');
+            var title = btn.getAttribute('data-title') || 'Screenshot Preview';
+            lightboxImg.src = src;
+            lightboxImg.alt = title;
+            lightboxTitle.textContent = title;
+            lightbox.classList.add('open');
+          });
+        });
+
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+          lightboxImg.src = '';
+        }
+
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+        });
+      })();
+    </script>
+  </body>
+</html>

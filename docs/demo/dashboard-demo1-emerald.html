@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvoiceLens AI — DEMO 1 Emerald Dashboard (Preview Only, Not Applied)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Demo 1 — Emerald Palette */
+        --emerald-950: #041d16;
+        --emerald-900: #062a20;
+        --emerald-850: #093529;
+        --emerald-800: #065f46;
+        --emerald-700: #047857;
+        --emerald-600: #059669;
+        --emerald-500: #10b981;
+        --emerald-400: #34d399;
+        --emerald-100: #d1fae5;
+        --emerald-50: #ecfdf5;
+
+        /* Neutral Surfaces */
+        --bg-canvas: #f4f7f5;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8faf9;
+        --border: #dfe6e2;
+        --border-strong: #c8d3cd;
+        --ink-900: #0f1c17;
+        --ink-700: #2f4039;
+        --ink-500: #556860;
+        --ink-400: #72857c;
+
+        /* Semantic Status (Preserved) */
+        --ok: #059669;
+        --ok-bg: #ecfdf5;
+        --ok-border: #a7f3d0;
+        --warn: #b45309;
+        --warn-bar: #d97706;
+        --warn-bg: #fffbeb;
+        --warn-border: #fde68a;
+        --err: #b91c1c;
+        --err-bar: #dc2626;
+        --err-bg: #fef2f2;
+        --err-border: #fecaca;
+
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --shadow-card: 0 1px 2px rgba(6, 42, 32, 0.04), 0 1px 3px rgba(6, 42, 32, 0.03);
+        --shadow-card-hover: 0 4px 14px rgba(6, 42, 32, 0.06);
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Plus Jakarta Sans', var(--font-sans);
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-canvas);
+        color: var(--ink-900);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .app-shell {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      /* ============ Deep Emerald Sidebar ============ */
+      .sidebar {
+        background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 65%, #072f24 100%);
+        color: #d6e4de;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 14px;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 4px 8px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 18px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, var(--emerald-500), var(--emerald-700));
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 17px;
+        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 16px;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        color: #88b0a0;
+        letter-spacing: 0.01em;
+      }
+
+      .nav-group-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #709b8a;
+        padding: 12px 10px 6px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        color: #c5d9d0;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 2px;
+        border-left: 2.5px solid transparent;
+        transition: background 0.15s ease, color 0.15s ease;
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+
+      .nav-item.active {
+        background: rgba(16, 185, 129, 0.14);
+        color: #ffffff;
+        border-left-color: var(--emerald-400);
+        font-weight: 600;
+      }
+
+      .nav-item-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .nav-item svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+
+      .nav-item.active svg {
+        color: var(--emerald-400);
+        opacity: 1;
+      }
+
+      .nav-count {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #fbbf24;
+        font-weight: 600;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11.5px;
+      }
+
+      .sf-title {
+        color: #ecf5f1;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .sf-meta {
+        color: #8ab2a2;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        line-height: 1.5;
+      }
+
+      /* ============ Main Column ============ */
+      .main-col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .preview-ribbon {
+        background: var(--emerald-900);
+        color: #d1fae5;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 7px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 1px solid var(--emerald-700);
+      }
+
+      .preview-ribbon span.sub {
+        text-transform: none;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: #a7f3d0;
+      }
+
+      .topbar {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        height: 60px;
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--ink-500);
+        min-width: 0;
+      }
+
+      .breadcrumb strong {
+        color: var(--ink-900);
+        font-weight: 600;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0 12px;
+        height: 36px;
+        width: 240px;
+        color: var(--ink-400);
+        font-size: 12.5px;
+      }
+
+      .search-box kbd {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-500);
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        font-family: var(--font-sans);
+        cursor: pointer;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--emerald-600);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--emerald-700);
+      }
+
+      .btn-secondary {
+        background: #ffffff;
+        color: var(--ink-700);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background: var(--emerald-50);
+        border-color: var(--emerald-500);
+        color: var(--emerald-800);
+      }
+
+      /* ============ Content Container ============ */
+      .content {
+        padding: 24px 28px 40px;
+        max-width: 1480px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .hero-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 0;
+        color: var(--ink-900);
+      }
+
+      .hero-subtitle {
+        margin: 4px 0 0;
+        color: var(--ink-500);
+        font-size: 13.5px;
+      }
+
+      .hero-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .segmented {
+        display: inline-flex;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .seg-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-500);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 11px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: var(--font-sans);
+        white-space: nowrap;
+      }
+
+      .seg-btn.active {
+        background: var(--emerald-50);
+        color: var(--emerald-800);
+        font-weight: 600;
+      }
+
+      /* ============ Pipeline Health Strip ============ */
+      .pipeline-strip {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 16px 20px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .pipeline-stages {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1 1 560px;
+        min-width: 0;
+      }
+
+      .stage {
+        flex: 1;
+        min-width: 96px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+      }
+
+      .stage.highlight {
+        background: var(--emerald-50);
+        border-color: var(--emerald-100);
+      }
+
+      .stage-label {
+        font-size: 11px;
+        color: var(--ink-500);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .stage-value-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 3px;
+      }
+
+      .stage-val {
+        font-family: var(--font-mono);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink-900);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stage.highlight .stage-val {
+        color: var(--emerald-800);
+      }
+
+      .stage-pct {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-500);
+      }
+
+      .stage-arrow {
+        color: var(--border-strong);
+        font-size: 15px;
+        flex-shrink: 0;
+        user-select: none;
+      }
+
+      .pipeline-meta {
+        border-left: 1px solid var(--border);
+        padding-left: 20px;
+        font-size: 12px;
+        color: var(--ink-500);
+        line-height: 1.55;
+        min-width: 240px;
+      }
+
+      .pipeline-meta strong {
+        color: var(--ink-900);
+        font-weight: 600;
+      }
+
+      .pipeline-meta code {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--emerald-800);
+        background: var(--emerald-50);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
+      /* ============ KPI Cards w/ Sparklines ============ */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .kpi-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 18px 20px;
+        box-shadow: var(--shadow-card);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+      }
+
+      .kpi-card:hover {
+        box-shadow: var(--shadow-card-hover);
+        border-color: var(--border-strong);
+      }
+
+      .kpi-card.primary-tint {
+        background: linear-gradient(155deg, #ffffff 45%, var(--emerald-50) 100%);
+        border-color: #bfe8d5;
+      }
+
+      .kpi-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .kpi-label {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--ink-500);
+      }
+
+      .kpi-delta {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--emerald-700);
+      }
+
+      .kpi-delta.warn {
+        color: var(--warn);
+      }
+
+      .kpi-value {
+        font-family: var(--font-display);
+        font-size: 29px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--ink-900);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .kpi-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .kpi-caption {
+        font-size: 12px;
+        color: var(--ink-500);
+        line-height: 1.35;
+      }
+
+      .sparkline {
+        width: 96px;
+        height: 30px;
+        flex-shrink: 0;
+      }
+
+      /* ============ Analytics Row ============ */
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 16px;
+      }
+
+      .panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--ink-900);
+      }
+
+      .panel-sub {
+        font-size: 12px;
+        color: var(--ink-500);
+        margin: 2px 0 0;
+      }
+
+      .panel-body {
+        padding: 20px;
+        flex: 1;
+      }
+
+      /* Donut Layout */
+      .donut-wrap {
+        display: grid;
+        grid-template-columns: 186px minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+      }
+
+      .donut-box {
+        position: relative;
+        width: 186px;
+        height: 186px;
+        margin: 0 auto;
+      }
+
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .donut-center strong {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--ink-900);
+        line-height: 1;
+      }
+
+      .donut-center span {
+        font-size: 11.5px;
+        color: var(--ink-500);
+        margin-top: 4px;
+      }
+
+      .legend-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .legend-item {
+        display: grid;
+        grid-template-columns: 10px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+      }
+
+      .legend-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-900);
+      }
+
+      .legend-desc {
+        font-size: 11.5px;
+        color: var(--ink-500);
+      }
+
+      .legend-num {
+        text-align: right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .legend-num strong {
+        display: block;
+        font-size: 14px;
+        color: var(--ink-900);
+      }
+
+      .legend-num span {
+        font-size: 11px;
+        color: var(--ink-500);
+      }
+
+      /* Horizontal Format / Latency Bars */
+      .bar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .bar-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .bar-row-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+      }
+
+      .bar-label {
+        font-weight: 600;
+        color: var(--ink-900);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bar-label code {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--emerald-800);
+        background: var(--emerald-50);
+        border: 1px solid var(--emerald-100);
+        padding: 1px 6px;
+        border-radius: 4px;
+      }
+
+      .bar-stat {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-700);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bar-track {
+        height: 11px;
+        background: #edf2ef;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 5px;
+        transition: width 0.25s ease;
+      }
+
+      .bar-note {
+        font-size: 11.5px;
+        color: var(--ink-500);
+      }
+
+      /* ============ Workspace Bottom Grid ============ */
+      .workspace-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+
+      thead th {
+        text-align: left;
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-500);
+        background: var(--bg-subtle);
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      thead th.num, tbody td.num {
+        text-align: right;
+      }
+
+      tbody td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #edf1ef;
+        vertical-align: middle;
+      }
+
+      tbody td.nowrap {
+        white-space: nowrap;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      tbody tr:hover {
+        background: #f6fbf8;
+      }
+
+      .doc-name {
+        font-weight: 600;
+        color: var(--ink-900);
+        font-size: 13px;
+      }
+
+      .doc-meta {
+        font-size: 11.5px;
+        color: var(--ink-500);
+        font-family: var(--font-mono);
+        margin-top: 2px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .status-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+      }
+
+      .status-verified { color: var(--ok); }
+      .status-verified .status-dot { background: var(--emerald-500); }
+      .status-review { color: var(--warn); }
+      .status-review .status-dot { background: var(--warn-bar); }
+      .status-failed { color: var(--err); }
+      .status-failed .status-dot { background: var(--err-bar); }
+
+      .conf-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-700);
+      }
+
+      .conf-bar {
+        width: 44px;
+        height: 5px;
+        border-radius: 3px;
+        background: #e5ece8;
+        overflow: hidden;
+      }
+
+      .conf-bar > span {
+        display: block;
+        height: 100%;
+        background: var(--emerald-500);
+      }
+
+      /* Flags Panel */
+      .flag-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .flag-item {
+        padding: 14px 18px;
+        border-bottom: 1px solid #edf1ef;
+      }
+
+      .flag-item:last-child {
+        border-bottom: 0;
+      }
+
+      .flag-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+
+      .flag-sev {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .flag-sev.error { color: var(--err); }
+      .flag-sev.warning { color: var(--warn); }
+
+      .flag-cat {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-500);
+      }
+
+      .flag-doc {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink-900);
+        margin-bottom: 3px;
+      }
+
+      .flag-msg {
+        font-size: 12px;
+        color: var(--ink-500);
+        line-height: 1.45;
+      }
+
+      .flag-diff {
+        margin-top: 7px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .flag-diff .exp { color: var(--emerald-700); }
+      .flag-diff .act { color: var(--err); }
+      .flag-diff .act.warn { color: var(--warn); }
+
+      .recon-summary {
+        padding: 14px 18px;
+        border-top: 1px solid var(--border);
+        background: var(--emerald-50);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .recon-summary strong {
+        display: block;
+        font-size: 12.5px;
+        color: var(--emerald-900);
+      }
+
+      .recon-summary span {
+        font-size: 11.5px;
+        color: var(--emerald-700);
+      }
+
+      .demo-footer {
+        margin-top: 4px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--ink-500);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* ============ Responsive ============ */
+      @media (max-width: 1280px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .analytics-grid,
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+        .pipeline-meta {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--border);
+          padding-top: 12px;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+          height: auto;
+          padding: 14px 16px;
+        }
+        .sidebar-nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .nav-group-label,
+        .sidebar-footer {
+          display: none;
+        }
+        .nav-item {
+          border-left: 0;
+          padding: 7px 10px;
+          font-size: 12px;
+        }
+        .topbar {
+          padding: 0 16px;
+        }
+        .search-box {
+          display: none;
+        }
+        .content {
+          padding: 18px 16px 32px;
+        }
+        .preview-ribbon {
+          padding: 7px 16px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .topbar-actions .btn-secondary {
+          display: none;
+        }
+        .breadcrumb {
+          font-size: 12.5px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+        .donut-wrap {
+          grid-template-columns: 1fr;
+        }
+        .pipeline-stages {
+          flex-wrap: wrap;
+        }
+        .stage-arrow {
+          display: none;
+        }
+        .stage {
+          flex: 1 1 45%;
+        }
+        .hero-title {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- ============ Deep Emerald Operations Sidebar ============ -->
+      <aside class="sidebar" aria-label="Demo navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">I</div>
+          <div>
+            <div class="brand-name">InvoiceLens AI</div>
+            <div class="brand-sub">Document Intelligence</div>
+          </div>
+        </div>
+
+        <div class="sidebar-nav">
+          <div class="nav-group-label">Operations</div>
+          <a class="nav-item active" href="#top" aria-current="page">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              Dashboard
+            </span>
+          </a>
+          <a class="nav-item" href="#recent">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Document Upload
+            </span>
+          </a>
+          <a class="nav-item" href="#recent">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              All Documents
+            </span>
+            <span class="mono" style="font-size:11px;color:#8ab2a2;">14</span>
+          </a>
+          <a class="nav-item" href="#pipeline">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              Processing Queue
+            </span>
+          </a>
+
+          <div class="nav-group-label">Intelligence</div>
+          <a class="nav-item" href="#recent">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Extraction Results
+            </span>
+          </a>
+          <a class="nav-item" href="#flags">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Validation Center
+            </span>
+            <span class="nav-count">8</span>
+          </a>
+          <a class="nav-item" href="#flags">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+              Cross Verification
+            </span>
+          </a>
+          <a class="nav-item" href="#analytics">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Hybrid Search
+            </span>
+          </a>
+
+          <div class="nav-group-label">Governance</div>
+          <a class="nav-item" href="#top">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Audit History
+            </span>
+          </a>
+          <a class="nav-item" href="#top">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              System Settings
+            </span>
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-title">Runtime Engine</div>
+          <div class="sf-meta">
+            SQLite WAL · Ghostscript 9.55<br />
+            gemini-3.5-flash-lite<br />
+            gemini-embedding-2 (6 docs)
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============ Main Column ============ -->
+      <div class="main-col" id="top">
+        <div class="preview-ribbon" role="banner">
+          <span>DEMO 1 — EMERALD (preview only, not applied)</span>
+          <span class="sub">Standalone mockup · Live InvoiceLens AI app &amp; database are completely untouched</span>
+        </div>
+
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span aria-hidden="true">/</span>
+            <strong>Dashboard</strong>
+          </div>
+          <div class="topbar-actions">
+            <div class="search-box" role="search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search invoices, vendors…</span>
+              <kbd>⌘K</kbd>
+            </div>
+            <button class="btn btn-secondary" type="button">Export Summary</button>
+            <button class="btn btn-primary" type="button">+ Upload Batch</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- Hero Header & Quick Controls -->
+          <section class="hero-row">
+            <div>
+              <h1 class="hero-title">Dashboard</h1>
+              <p class="hero-subtitle">
+                Live financial ingestion, AI extraction confidence, validation exceptions, and cross-document reconciliation.
+              </p>
+            </div>
+            <div class="hero-controls">
+              <div class="segmented" role="group" aria-label="Time window preview">
+                <button class="seg-btn active" type="button">All Runs (14)</button>
+                <button class="seg-btn" type="button">DEMO RUN1228 (7)</button>
+                <button class="seg-btn" type="button">Baseline (7)</button>
+              </div>
+              <button class="btn btn-secondary" type="button">Cross-Verify</button>
+              <button class="btn btn-secondary" type="button">Review 8 Flags</button>
+            </div>
+          </section>
+
+          <!-- Pipeline Health Strip (New architectural element) -->
+          <section class="pipeline-strip" id="pipeline" aria-label="Processing pipeline funnel">
+            <div class="pipeline-stages">
+              <div class="stage">
+                <div class="stage-label">Ingested</div>
+                <div class="stage-value-row">
+                  <span class="stage-val">14</span>
+                  <span class="stage-pct">100%</span>
+                </div>
+              </div>
+              <span class="stage-arrow" aria-hidden="true">→</span>
+              <div class="stage">
+                <div class="stage-label">Parsed / OCR</div>
+                <div class="stage-value-row">
+                  <span class="stage-val">12</span>
+                  <span class="stage-pct">85.7%</span>
+                </div>
+              </div>
+              <span class="stage-arrow" aria-hidden="true">→</span>
+              <div class="stage">
+                <div class="stage-label">Validated</div>
+                <div class="stage-value-row">
+                  <span class="stage-val">12</span>
+                  <span class="stage-pct">85.7%</span>
+                </div>
+              </div>
+              <span class="stage-arrow" aria-hidden="true">→</span>
+              <div class="stage highlight">
+                <div class="stage-label">Verified</div>
+                <div class="stage-value-row">
+                  <span class="stage-val">7</span>
+                  <span class="stage-pct">50.0%</span>
+                </div>
+              </div>
+              <span class="stage-arrow" aria-hidden="true">→</span>
+              <div class="stage highlight">
+                <div class="stage-label">Reconciled</div>
+                <div class="stage-value-row">
+                  <span class="stage-val">4</span>
+                  <span class="stage-pct">reports</span>
+                </div>
+              </div>
+            </div>
+            <div class="pipeline-meta">
+              <strong>Pipeline safeguards active</strong><br />
+              OCR: <code>gs + sharp + Gemini</code> (cap <code>15p/job</code>) · Upload: <code>100 MB</code> max<br />
+              1,000-page PDF benchmark: <code>1,108.6 p/s</code> (<code>902 ms</code>)
+            </div>
+          </section>
+
+          <!-- 4 Elevated KPI Cards w/ Inline SVG Sparklines -->
+          <section class="kpi-grid" aria-label="Key metrics">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Total Documents</span>
+                <span class="kpi-delta">+7 RUN1228</span>
+              </div>
+              <div class="kpi-value">14</div>
+              <div class="kpi-foot">
+                <span class="kpi-caption">14 pages or sheets indexed<br />6 semantic embeddings ready</span>
+                <svg class="sparkline" viewBox="0 0 96 30" aria-hidden="true">
+                  <rect x="2" y="20" width="9" height="8" rx="2" fill="#d1fae5"/>
+                  <rect x="15" y="16" width="9" height="12" rx="2" fill="#a7f3d0"/>
+                  <rect x="28" y="18" width="9" height="10" rx="2" fill="#a7f3d0"/>
+                  <rect x="41" y="12" width="9" height="16" rx="2" fill="#6ee7b7"/>
+                  <rect x="54" y="14" width="9" height="14" rx="2" fill="#34d399"/>
+                  <rect x="67" y="8" width="9" height="20" rx="2" fill="#10b981"/>
+                  <rect x="80" y="3" width="9" height="25" rx="2" fill="#059669"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card primary-tint">
+              <div class="kpi-head">
+                <span class="kpi-label">Extracted Volume</span>
+                <span class="kpi-delta">+৳669,680.00</span>
+              </div>
+              <div class="kpi-value">৳3,479,113.00</div>
+              <div class="kpi-foot">
+                <span class="kpi-caption">Across PDF, PNG, XLSX, CSV<br />Primary currency: BDT (৳)</span>
+                <svg class="sparkline" viewBox="0 0 96 30" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="areaEm" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M2,24 L18,21 L34,17 L50,19 L66,11 L82,7 L94,4 L94,29 L2,29 Z" fill="url(#areaEm)"/>
+                  <path d="M2,24 L18,21 L34,17 L50,19 L66,11 L82,7 L94,4" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="94" cy="4" r="2.6" fill="#047857"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Verification Rate</span>
+                <span class="kpi-delta">5.04 s avg</span>
+              </div>
+              <div class="kpi-value">50.0%</div>
+              <div class="kpi-foot">
+                <span class="kpi-caption">7 of 14 verified cleanly<br />2 manual corrections logged</span>
+                <svg class="sparkline" viewBox="0 0 96 30" aria-hidden="true">
+                  <rect x="2" y="13" width="45" height="9" rx="3" fill="#059669"/>
+                  <rect x="49" y="13" width="32" height="9" rx="3" fill="#d97706"/>
+                  <rect x="83" y="13" width="11" height="9" rx="3" fill="#dc2626"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-label">Needs Attention</span>
+                <span class="kpi-delta warn">8 open flags</span>
+              </div>
+              <div class="kpi-value">7 docs</div>
+              <div class="kpi-foot">
+                <span class="kpi-caption">5 needs review · 2 failed<br />7 errors · 1 OCR quality warning</span>
+                <svg class="sparkline" viewBox="0 0 96 30" aria-hidden="true">
+                  <path d="M2,20 L20,18 L38,22 L56,12 L74,15 L94,8" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="94" cy="8" r="2.6" fill="#b45309"/>
+                </svg>
+              </div>
+            </article>
+          </section>
+
+          <!-- Asymmetric Analytics Row: Status Donut + Format/Latency Switchable Bars -->
+          <section class="analytics-grid" id="analytics">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Status Composition</h2>
+                  <p class="panel-sub">Distribution across all 14 stored documents</p>
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--ink-500);">SQLite WAL</span>
+              </div>
+              <div class="panel-body">
+                <div class="donut-wrap">
+                  <!-- SVG Donut: r=70, C=439.82; Verified=7 (219.91), Review=5 (157.08), Failed=2 (62.83) -->
+                  <div class="donut-box">
+                    <svg viewBox="0 0 186 186" width="186" height="186" aria-label="Document status donut chart">
+                      <circle cx="93" cy="93" r="70" fill="none" stroke="#edf2ef" stroke-width="22"/>
+                      <!-- Verified 50% -->
+                      <circle
+                        cx="93" cy="93" r="70" fill="none"
+                        stroke="#059669" stroke-width="22"
+                        stroke-dasharray="215.9 439.82"
+                        stroke-dashoffset="0"
+                        transform="rotate(-90 93 93)"
+                      />
+                      <!-- Needs Review 35.7% -->
+                      <circle
+                        cx="93" cy="93" r="70" fill="none"
+                        stroke="#d97706" stroke-width="22"
+                        stroke-dasharray="153.1 439.82"
+                        stroke-dashoffset="-219.91"
+                        transform="rotate(-90 93 93)"
+                      />
+                      <!-- Failed 14.3% -->
+                      <circle
+                        cx="93" cy="93" r="70" fill="none"
+                        stroke="#dc2626" stroke-width="22"
+                        stroke-dasharray="58.8 439.82"
+                        stroke-dashoffset="-376.99"
+                        transform="rotate(-90 93 93)"
+                      />
+                    </svg>
+                    <div class="donut-center">
+                      <strong>14</strong>
+                      <span>documents</span>
+                    </div>
+                  </div>
+
+                  <div class="legend-list">
+                    <div class="legend-item">
+                      <span class="legend-dot" style="background:#059669;"></span>
+                      <div>
+                        <div class="legend-name">Verified</div>
+                        <div class="legend-desc">All math &amp; checks passed</div>
+                      </div>
+                      <div class="legend-num">
+                        <strong>7</strong>
+                        <span>50.0%</span>
+                      </div>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-dot" style="background:#d97706;"></span>
+                      <div>
+                        <div class="legend-name">Needs Review</div>
+                        <div class="legend-desc">Math, duplicate, or QA flag</div>
+                      </div>
+                      <div class="legend-num">
+                        <strong>5</strong>
+                        <span>35.7%</span>
+                      </div>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-dot" style="background:#dc2626;"></span>
+                      <div>
+                        <div class="legend-name">Failed</div>
+                        <div class="legend-desc">Magic-byte CORRUPTED_PDF</div>
+                      </div>
+                      <div class="legend-num">
+                        <strong>2</strong>
+                        <span>14.3%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Format Mix &amp; Processing Profile</h2>
+                  <p class="panel-sub">Real distribution &amp; measured latency from RUN1228</p>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Chart view toggle">
+                  <button class="seg-btn active" type="button" data-chart-tab="format" role="tab" aria-selected="true">By Format</button>
+                  <button class="seg-btn" type="button" data-chart-tab="latency" role="tab" aria-selected="false">Latency (DEMO)</button>
+                </div>
+              </div>
+              <div class="panel-body">
+                <!-- Tab 1: By Format -->
+                <div class="bar-list" id="chart-format">
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>PDF</code> Digital, Scanned OCR &amp; Corrupted</span>
+                      <span class="bar-stat">10 docs · 71.4%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:71.4%;background:#047857;"></div></div>
+                    <div class="bar-note">Includes 1 image-only scanned PDF OCR’d via Ghostscript + Gemini Vision (99% conf)</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>XLSX</code> Multi-sheet Excel Workbooks</span>
+                      <span class="bar-stat">2 docs · 14.3%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:14.3%;background:#059669;"></div></div>
+                    <div class="bar-note">8 total ledger rows parsed across Invoices sheets (Meta sheets skipped)</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>CSV</code> RFC-4180 Vendor Batches</span>
+                      <span class="bar-stat">1 doc · 7.1%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:7.1%;background:#10b981;"></div></div>
+                    <div class="bar-note">December_Vendor_Batch.csv (৳618,695.00, 2 rows, 4 ms)</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>PNG</code> Direct Receipt Image OCR</span>
+                      <span class="bar-stat">1 doc · 7.1%</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:7.1%;background:#34d399;"></div></div>
+                    <div class="bar-note">DEMO_RUN1228_receipt_image.png (৳30,250.00, 100% conf, 4.08 s)</div>
+                  </div>
+                </div>
+
+                <!-- Tab 2: Latency Profile (DEMO RUN1228 measured) -->
+                <div class="bar-list hidden" id="chart-latency">
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>OCR PDF</code> DEMO_RUN1228_scanned_ocr.pdf</span>
+                      <span class="bar-stat">25.46 s</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:100%;background:#065f46;"></div></div>
+                    <div class="bar-note">Ghostscript 200 DPI rasterization + Sharp enhancement + Gemini Vision OCR</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>DIGITAL</code> DEMO_RUN1228_digital_clean.pdf</span>
+                      <span class="bar-stat">18.55 s</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:72.8%;background:#059669;"></div></div>
+                    <div class="bar-note">First queued Gemini extraction + embedding generation</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>DIGITAL</code> DEMO_RUN1228_math_error.pdf</span>
+                      <span class="bar-stat">7.55 s</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:29.6%;background:#10b981;"></div></div>
+                    <div class="bar-note">Extraction + deterministic validation (3 math errors caught)</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>PNG OCR</code> DEMO_RUN1228_receipt_image.png</span>
+                      <span class="bar-stat">4.08 s</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:16%;background:#34d399;"></div></div>
+                    <div class="bar-note">Sharp QA 75% + Gemini Vision OCR + structured JSON</div>
+                  </div>
+                  <div class="bar-row">
+                    <div class="bar-row-top">
+                      <span class="bar-label"><code>XLSX</code> DEMO_RUN1228_ledger.xlsx</span>
+                      <span class="bar-stat">0.51 s</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:4%;background:#6ee7b7;"></div></div>
+                    <div class="bar-note">Deterministic SheetJS multi-sheet parse (no LLM call required)</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Bottom Workspace: Recent Documents Table + Open Validation Flags -->
+          <section class="workspace-grid">
+            <article class="panel" id="recent">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Documents</h2>
+                  <p class="panel-sub">Showing DEMO RUN1228 batch &amp; recent workspace records</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Filter recent documents">
+                  <button class="seg-btn active" type="button" data-doc-filter="all">All (8)</button>
+                  <button class="seg-btn" type="button" data-doc-filter="demo">DEMO (7)</button>
+                  <button class="seg-btn" type="button" data-doc-filter="review">Review (3)</button>
+                  <button class="seg-btn" type="button" data-doc-filter="failed">Failed (1)</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Document</th>
+                      <th class="num">Total</th>
+                      <th>Status</th>
+                      <th class="num">Conf.</th>
+                      <th class="num">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="docs-tbody">
+                    <tr data-demo="true" data-status="failed">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_corrupted.pdf</div>
+                        <div class="doc-meta">PDF · 50 B · CORRUPTED_PDF</div>
+                      </td>
+                      <td class="num mono nowrap">—</td>
+                      <td class="nowrap"><span class="status-inline status-failed"><span class="status-dot"></span>Failed</span></td>
+                      <td class="num mono nowrap">—</td>
+                      <td class="num mono nowrap">—</td>
+                    </tr>
+                    <tr data-demo="true" data-status="review">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_math_error.pdf</div>
+                        <div class="doc-meta">DEMO-RUN1228-404 · PDF · 1.4 KB · 3 errors · 1 correction</div>
+                      </td>
+                      <td class="num mono nowrap">৳41,800.00</td>
+                      <td class="nowrap"><span class="status-inline status-review"><span class="status-dot"></span>Needs Review</span></td>
+                      <td class="num mono nowrap">100%</td>
+                      <td class="num mono nowrap">7.55 s</td>
+                    </tr>
+                    <tr data-demo="true" data-status="review">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_duplicate.pdf</div>
+                        <div class="doc-meta">DEMO-RUN1228-101 · PDF · 1.5 KB · 1 error (duplicate)</div>
+                      </td>
+                      <td class="num mono nowrap">৳124,740.00</td>
+                      <td class="nowrap"><span class="status-inline status-review"><span class="status-dot"></span>Needs Review</span></td>
+                      <td class="num mono nowrap">100%</td>
+                      <td class="num mono nowrap">2.52 s</td>
+                    </tr>
+                    <tr data-demo="true" data-status="verified">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_ledger.xlsx</div>
+                        <div class="doc-meta">4 ledger rows · XLSX · 18.0 KB · 2 sheets</div>
+                      </td>
+                      <td class="num mono nowrap">৳281,490.00</td>
+                      <td class="nowrap"><span class="status-inline status-verified"><span class="status-dot"></span>Verified</span></td>
+                      <td class="num mono nowrap">100%</td>
+                      <td class="num mono nowrap">512 ms</td>
+                    </tr>
+                    <tr data-demo="true" data-status="verified">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_receipt_image.png</div>
+                        <div class="doc-meta">DEMO-RUN1228-303 · PNG · 47.8 KB · Vision OCR</div>
+                      </td>
+                      <td class="num mono nowrap">৳30,250.00</td>
+                      <td class="nowrap"><span class="status-inline status-verified"><span class="status-dot"></span>Verified</span></td>
+                      <td class="num mono nowrap">100%</td>
+                      <td class="num mono nowrap">4.08 s</td>
+                    </tr>
+                    <tr data-demo="true" data-status="review">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_scanned_ocr.pdf</div>
+                        <div class="doc-meta">DEMO-RUN1228-202 · PDF · 50.8 KB · Ghostscript OCR · QA 25%</div>
+                      </td>
+                      <td class="num mono nowrap">৳72,600.00</td>
+                      <td class="nowrap"><span class="status-inline status-review"><span class="status-dot"></span>Needs Review</span></td>
+                      <td class="num mono nowrap">99%</td>
+                      <td class="num mono nowrap">25.46 s</td>
+                    </tr>
+                    <tr data-demo="true" data-status="verified">
+                      <td>
+                        <div class="doc-name">DEMO_RUN1228_digital_clean.pdf</div>
+                        <div class="doc-meta">DEMO-RUN1228-101 · PDF · 1.4 KB · Native text</div>
+                      </td>
+                      <td class="num mono nowrap">৳118,800.00</td>
+                      <td class="nowrap"><span class="status-inline status-verified"><span class="status-dot"></span>Verified</span></td>
+                      <td class="num mono nowrap">99%</td>
+                      <td class="num mono nowrap">18.55 s</td>
+                    </tr>
+                    <tr data-demo="false" data-status="verified">
+                      <td>
+                        <div class="doc-name">December_Vendor_Batch.csv</div>
+                        <div class="doc-meta">2 CSV rows · CSV · 303 B · Baseline seed</div>
+                      </td>
+                      <td class="num mono nowrap">৳618,695.00</td>
+                      <td class="nowrap"><span class="status-inline status-verified"><span class="status-dot"></span>Verified</span></td>
+                      <td class="num mono nowrap">100%</td>
+                      <td class="num mono nowrap">4 ms</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Right Rail: Open Validation Flags + Saved Reconciliations -->
+            <article class="panel" id="flags">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Open Validation Flags</h2>
+                  <p class="panel-sub">7 errors · 1 warning across 5 review docs</p>
+                </div>
+                <button class="btn btn-secondary" type="button" style="height:30px;padding:0 10px;font-size:11.5px;">Review All</button>
+              </div>
+
+              <div class="flag-list">
+                <div class="flag-item">
+                  <div class="flag-top">
+                    <span class="flag-sev error">● Error</span>
+                    <span class="flag-cat">line_item_mismatch</span>
+                  </div>
+                  <div class="flag-doc">DEMO_RUN1228_math_error.pdf</div>
+                  <div class="flag-msg">Line 1 (“Industrial Rack Brackets”): 2 × 16,500.00 = 33,000.00, extracted 38,500.00.</div>
+                  <div class="flag-diff">
+                    <span class="exp">Exp: ৳33,000.00</span>
+                    <span class="act">Act: ৳38,500.00</span>
+                  </div>
+                </div>
+
+                <div class="flag-item">
+                  <div class="flag-top">
+                    <span class="flag-sev error">● Error</span>
+                    <span class="flag-cat">total_mismatch</span>
+                  </div>
+                  <div class="flag-doc">DEMO_RUN1228_math_error.pdf</div>
+                  <div class="flag-msg">Subtotal (33,000.00) + Tax (3,300.00) conflicts with extracted Total (41,800.00).</div>
+                  <div class="flag-diff">
+                    <span class="exp">Exp: ৳36,300.00</span>
+                    <span class="act">Act: ৳41,800.00 (+5,500.00)</span>
+                  </div>
+                </div>
+
+                <div class="flag-item">
+                  <div class="flag-top">
+                    <span class="flag-sev error">● Error</span>
+                    <span class="flag-cat">duplicate_invoice</span>
+                  </div>
+                  <div class="flag-doc">DEMO_RUN1228_duplicate.pdf</div>
+                  <div class="flag-msg">Duplicate invoice ID <strong>DEMO-RUN1228-101</strong> matches digital_clean.pdf.</div>
+                  <div class="flag-diff">
+                    <span class="exp">Clean: ৳118,800.00</span>
+                    <span class="act">Dup: ৳124,740.00 (+5,940.00)</span>
+                  </div>
+                </div>
+
+                <div class="flag-item">
+                  <div class="flag-top">
+                    <span class="flag-sev warning">▲ Warning</span>
+                    <span class="flag-cat">poor_image_quality</span>
+                  </div>
+                  <div class="flag-doc">DEMO_RUN1228_scanned_ocr.pdf</div>
+                  <div class="flag-msg">Sharpness heuristic scored 25%; Gemini OCR confidence is 99%. Manual check advised.</div>
+                  <div class="flag-diff">
+                    <span class="exp">Target: ≥ 50%</span>
+                    <span class="act warn">Sharp QA: 25%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="recon-summary">
+                <div>
+                  <strong>4 Saved Reconciliations</strong>
+                  <span>PDF↔PDF (-৳5,940 delta) · PDF↔Excel (1 match, 2 mismatch, 2 missing)</span>
+                </div>
+                <span class="mono" style="font-weight:700;font-size:12px;white-space:nowrap;flex-shrink:0;">View →</span>
+              </div>
+            </article>
+          </section>
+
+          <footer class="demo-footer">
+            <span><strong>DEMO 1 — EMERALD</strong> · Standalone visual mockup (preview only, not applied to live InvoiceLens AI)</span>
+            <span class="mono">Sample data: RUN1228 snapshot · 14 docs · ৳3,479,113.00</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Minimal interactive toggles for previewing tabs/filters inside the standalone demo only
+      document.querySelectorAll('[data-chart-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-chart-tab');
+          document.querySelectorAll('[data-chart-tab]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.getElementById('chart-format').classList.toggle('hidden', target !== 'format');
+          document.getElementById('chart-latency').classList.toggle('hidden', target !== 'latency');
+        });
+      });
+
+      document.querySelectorAll('[data-doc-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-doc-filter');
+          document.querySelectorAll('[data-doc-filter]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          document.querySelectorAll('#docs-tbody tr').forEach((row) => {
+            const isDemo = row.getAttribute('data-demo') === 'true';
+            const status = row.getAttribute('data-status');
+            let show = true;
+            if (filter === 'demo') show = isDemo;
+            else if (filter === 'review') show = status === 'review';
+            else if (filter === 'failed') show = status === 'failed';
+            row.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
