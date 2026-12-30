@@ -21,7 +21,7 @@ export function UploadView({ onUploaded, onError, onNavigate, onOpenDocument }: 
   const [uploading, setUploading] = useState(false);
   const [maxFileSizeMb, setMaxFileSizeMb] = useState<number>(100);
   const [maxFiles, setMaxFiles] = useState<number>(25);
-  const [ocrPageCap, setOcrPageCap] = useState<number>(15);
+  const [ocrPageCap, setOcrPageCap] = useState<number>(1000);
   const [ocrRenderer, setOcrRenderer] = useState<string>('Ghostscript + Sharp + Gemini Vision');
   const [results, setResults] = useState<
     Array<{ document: DocumentRecord; job_id: string | null; accepted: boolean }>
@@ -214,8 +214,7 @@ export function UploadView({ onUploaded, onError, onNavigate, onOpenDocument }: 
               <dd className="mt-0.5 text-[#556860]">
                 Uses <span className="font-medium text-[#2F4039]">{ocrRenderer}</span> (pure-JS{' '}
                 <span className="font-mono">pdf-lib</span> single-page fallback if Ghostscript is unavailable).
-                Limited to the <span className="font-medium text-[#2F4039]">first {ocrPageCap} scanned pages per job</span>;
-                any remaining scanned pages are deferred with an explicit note to protect latency and memory.
+                Up to <span className="font-medium text-[#2F4039]">{ocrPageCap} scanned pages per job</span>, processed sequentially in 15-page batches in the background; very large jobs take longer and use more OCR API quota.
               </dd>
             </div>
             <div className="pb-3 border-b border-[#DFE6E2]">

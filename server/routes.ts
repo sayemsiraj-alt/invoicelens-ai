@@ -59,6 +59,7 @@ import { getGhostscriptVersion, isGhostscriptAvailable, renderPdfPageToPng } fro
 import {
   generateAndStoreDocumentEmbedding,
   MAX_SCANNED_OCR_PAGES_PER_JOB,
+  SCANNED_OCR_BATCH_SIZE,
   NON_RETRYABLE_ERROR_CODES,
   revalidateDocumentById,
 } from './pipeline';
@@ -1868,6 +1869,7 @@ apiRouter.get('/settings', requireRole('admin', 'analyst', 'viewer'), (_req, res
         supported_formats: ['PDF', 'JPG', 'PNG', 'TIFF', 'XLSX', 'XLS', 'CSV', 'EML'],
         ocr_renderer: gsVersion ? `Ghostscript ${gsVersion} + Sharp + Gemini Vision` : 'pdf-lib + Gemini Document OCR',
         ocr_page_cap: MAX_SCANNED_OCR_PAGES_PER_JOB,
+        ocr_batch_size: SCANNED_OCR_BATCH_SIZE,
         max_upload_files: MAX_UPLOAD_FILES_PER_BATCH,
         hard_max_file_size_mb: HARD_MAX_FILE_SIZE_MB,
         large_pdf_strategy: 'Bounded page-by-page extraction with scanned-page OCR fallback & keyword-filtered LLM chunking',

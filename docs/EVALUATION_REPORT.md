@@ -72,7 +72,7 @@ Gemini Configured: Yes (`gemini-3.5-flash-lite`, `gemini-embedding-2`)
 ## Scope & Known Limitations
 
 - **Synthetic Fixture Scope**: The 100% fixture success rate and field-extraction exact-match percentages above reflect a **small synthetic fixture set** (12 generated files; 16 checked fields across 1 digital PDF and 1 scanned PDF). They are **not** a guarantee of real-world production accuracy on skewed/low-DPI scans, handwriting, complex multi-column tables, or non-English invoices.
-- **Scanned-PDF OCR Cap**: Production pipeline caps OCR at the first **15 scanned pages per job** (`MAX_SCANNED_OCR_PAGES_PER_JOB`); remaining scanned pages are deferred with an explicit note.
+- **Scanned-PDF OCR Limit**: Production pipeline OCRs up to **1000 scanned pages per job** in sequential 15-page batches; pages beyond 1000 are noted. Large scanned jobs take longer and use more API quota.
 - **Encrypted PDFs**: Password-protected PDFs are detected and rejected (`ENCRYPTED_PDF`) with no password-unlock flow.
 - **Sharp Quality Heuristic**: The `sharp` image quality score is a sharpness/contrast heuristic and can score clean, sparse white-background pages low (e.g., `25%`) even when Gemini Vision OCR confidence is high (`99%`).
 - **External API Dependency**: OCR, structured extraction, and semantic embeddings depend on server-side Gemini API quota, latency, and cost.

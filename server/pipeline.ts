@@ -51,7 +51,8 @@ export const NON_RETRYABLE_ERROR_CODES = new Set([
   'TRUNCATED_PDF',
 ]);
 
-export const MAX_SCANNED_OCR_PAGES_PER_JOB = 15;
+export const MAX_SCANNED_OCR_PAGES_PER_JOB = 1000;
+export const SCANNED_OCR_BATCH_SIZE = 15;
 
 const FINANCIAL_PAGE_REGEX =
   /\b(invoice|inv\s*#|receipt|bill\s+to|supplier|vendor|subtotal|sub-total|vat|tax|total\s+due|grand\s+total|amount\s+due|qty|unit\s+price)\b/i;
@@ -291,7 +292,7 @@ export async function processDocumentPipeline(
     let ocrPagesFailed = 0;
     let ocrSkippedForCap = 0;
 
-    // 1. Run OCR on scanned/image-only pages (bounded batch cap; never dumps 1,000 pages into LLM)
+    // 1. Run OCR on scanned pages in sequential batches (never dumps 1,000 pages into LLM at once)
     if (scannedPages.length > 0) {
       if (!isGeminiConfigured()) {
         replaceDocumentPages(documentId, parsed.pages);
@@ -302,12 +303,19 @@ export async function processDocumentPipeline(
 
       const pagesToOcr = scannedPages.slice(0, MAX_SCANNED_OCR_PAGES_PER_JOB);
       ocrSkippedForCap = Math.max(0, scannedPages.length - pagesToOcr.length);
+      const totalBatches = Math.ceil(pagesToOcr.length / SCANNED_OCR_BATCH_SIZE);
 
-      for (let i = 0; i < pagesToOcr.length; i++) {
+      // Sequential 15-page batches: up to 1000 scanned pages/job, one page in
+      // memory at a time; large jobs take longer and use more API quota.
+      for (let batchStart = 0; batchStart < pagesToOcr.length; batchStart += SCANNED_OCR_BATCH_SIZE) {
+       const batch = pagesToOcr.slice(batchStart, batchStart + SCANNED_OCR_BATCH_SIZE);
+       const batchNo = Math.floor(batchStart / SCANNED_OCR_BATCH_SIZE) + 1;
+       for (let j = 0; j < batch.length; j++) {
+        const i = batchStart + j;
         const targetPage = pagesToOcr[i];
         const ocrPct = 42 + Math.round(((i + 0.5) / pagesToOcr.length) * 26);
         onProgress?.({
-          stage: `OCR scanned page ${i + 1}/${pagesToOcr.length} (PDF p.${targetPage.page_number})`,
+          stage: `OCR batch ${batchNo}/${totalBatches} · scanned page ${i + 1}/${pagesToOcr.length} (PDF p.${targetPage.page_number})`,
           progress: Math.min(ocrPct, 68),
         });
 
@@ -348,13 +356,14 @@ export async function processDocumentPipeline(
           ocrQualityNotes.push(`p.${targetPage.page_number} OCR error: ${msg}`);
         }
 
-        // Persist progressive page results so UI inspection shows OCR text as pages finish
+       }
+        // Persist per batch so UI shows progress without rewriting every page
         replaceDocumentPages(documentId, parsed.pages);
       }
 
       if (ocrSkippedForCap > 0) {
         ocrQualityNotes.push(
-          `OCR cap reached: processed first ${MAX_SCANNED_OCR_PAGES_PER_JOB} of ${scannedPages.length} scanned pages; ${ocrSkippedForCap} page(s) deferred to stay within memory and latency bounds.`
+          `OCR limit reached: processed first ${MAX_SCANNED_OCR_PAGES_PER_JOB} of ${scannedPages.length} scanned pages in ${SCANNED_OCR_BATCH_SIZE}-page batches; ${ocrSkippedForCap} page(s) beyond the 1000-page job limit were not OCR'd.`
         );
       }
 

@@ -368,7 +368,7 @@ export function SettingsView({ onNotify }: SettingsViewProps) {
                   <dt className="text-[#64748B]">Scanned PDF OCR Path</dt>
                   <dd className="text-[#0F1C17] mt-1 font-mono text-[11px]">
                     {capabilities.ocr_renderer}
-                    {capabilities.ocr_page_cap ? ` (cap ${capabilities.ocr_page_cap} pages/job)` : ''}
+                    {capabilities.ocr_page_cap ? ` (up to ${capabilities.ocr_page_cap} pages/job, 15-page batches)` : ''}
                   </dd>
                 </div>
               )}
@@ -386,11 +386,11 @@ export function SettingsView({ onNotify }: SettingsViewProps) {
                 <dt className="text-[#64748B]">Known Limits &amp; Disclosures</dt>
                 <dd className="text-[#475569] mt-1 space-y-1.5 leading-relaxed">
                   <p>
-                    Scanned-PDF OCR is capped at{' '}
+                    Scanned-PDF OCR processes up to{' '}
                     <span className="font-medium text-[#0F1C17]">
-                      {capabilities.ocr_page_cap ?? 15} pages/job
+                      {capabilities.ocr_page_cap ?? 1000} pages/job
                     </span>{' '}
-                    (remaining pages deferred with a note). Encrypted PDFs are rejected with no password-unlock flow.
+                    in sequential 15-page batches (pages beyond that noted; large jobs take longer/use more quota). Encrypted PDFs are rejected with no password-unlock flow.
                   </p>
                   <p>
                     OCR, extraction, and semantic embeddings depend on server-side Gemini API quota, latency, and cost.

@@ -71,7 +71,7 @@
 
 ## Known Limitations & Production Path
 
-- **15 Scanned Pages/Job Cap**: `MAX_SCANNED_OCR_PAGES_PER_JOB = 15` (`server/pipeline.ts`).
+- **1000 Scanned Pages/Job, Batched**: `MAX_SCANNED_OCR_PAGES_PER_JOB = 1000`, `SCANNED_OCR_BATCH_SIZE = 15` (`server/pipeline.ts`); sequential batches, per-batch persistence/progress.
 - **Encrypted PDFs**: Detected via `PasswordException` and rejected with `ENCRYPTED_PDF` (`422` on reprocess).
 - **Gemini API Dependency**: Scanned OCR, structured extraction, and semantic embeddings require server-side `GEMINI_API_KEY`.
 - **Single-Node SQLite vs. Production Scale**: Reference PostgreSQL + `pgvector` DDL is documented in `docs/DATABASE_SCHEMA.sql`.
